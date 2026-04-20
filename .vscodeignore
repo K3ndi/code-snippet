@@ -1,0 +1,12 @@
+.vscode/
+.github/
+.claude/
+src/
+tsconfig.json
+node_modules/
+!node_modules/sql.js/
+.gitignore
+.vscodeignore
+BUILD_COMPLETE.md
+GETTING_STARTED.md
+*.vsix

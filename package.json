@@ -1,0 +1,93 @@
+{
+  "name": "codersnippet",
+  "displayName": "CoderSnippet",
+  "description": "Local code snippet manager for developers",
+  "publisher": "okendi",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "version": "0.0.5",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/K3ndi/code-snippet"
+  },
+  "keywords": [
+    "snippets",
+    "code snippets",
+    "snippet manager",
+    "local",
+    "offline",
+    "sqlite"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codesnippet",
+          "title": "CodeSnippet",
+          "icon": "media/sidebar.svg"
+        }
+      ]
+    },
+    "views": {
+      "codesnippet": [
+        {
+          "id": "codesnippetSidebar",
+          "name": "CodeSnippet",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codesnippet.newSnippet",
+        "title": "New Snippet"
+      },
+      {
+        "command": "codesnippet.insertSnippet",
+        "title": "Insert Snippet at Cursor"
+      },
+      {
+        "command": "codesnippet.saveFromSelection",
+        "title": "Save as Snippet"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "codesnippet.newSnippet",
+          "when": "view == codesnippetSidebar",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "codesnippet.saveFromSelection",
+          "when": "editorHasSelection",
+          "group": "9_cutcopypaste@50"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/sql.js": "^1.4.11",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "sql.js": "^1.8.0"
+  }
+}
